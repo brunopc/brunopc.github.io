@@ -197,7 +197,7 @@ ul.submenu {
   list-style-type: none;
   font-size: .9em;
   margin: 0;
-  padding: 8px 0 0 15px;
+  padding: 8px 15px 0 15px;
 }
 
 ul.submenu li {
@@ -212,6 +212,37 @@ ul.submenu li a {
 ul.submenu li a:hover,
 ul.submenu li a.current {
   font-weight: bold;
+}
+
+ul.submenu li.submenuRight {
+  margin-left: auto;
+}
+
+/* ---------- AI impact labels ---------- */
+
+.aiLabel       { white-space: nowrap; }
+.ai-preai       { color: #888888; }
+.ai-minor       { color: #2e7d32; }
+.ai-substantial { color: #e07b00; }
+.ai-major       { color: #c62828; }
+
+#Column ul.aiTaxonomy {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: 12px;
+  row-gap: 12px;
+  max-width: 600px;
+  list-style-type: none;
+  padding: 0 10px;
+}
+
+#Column ul.aiTaxonomy li {
+  display: contents;
+}
+
+#Column ul.aiTaxonomy .aiLabel,
+#Column ul.aiTaxonomy .aiText {
+  line-height: 1.4;
 }
 
 /* ---------- Main column ---------- */
