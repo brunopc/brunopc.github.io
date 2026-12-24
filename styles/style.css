@@ -444,6 +444,16 @@ ul.submenu li.submenuRight {
   margin: 0 0 6px 0;
 }
 
+/* ---------- Essays page ---------- */
+
+#container p.disclaimer {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+  text-wrap: balance;
+  color: #666666;
+}
+
 /* ---------- Footer ---------- */
 
 #footer {
