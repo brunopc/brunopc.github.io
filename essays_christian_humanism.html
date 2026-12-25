@@ -1,0 +1,236 @@
+<!-- begin_html_info -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="styles/reset.css" />
+<link rel="stylesheet" type="text/css" href="styles/style.css" />
+<link rel="shortcut icon" type="image/x-icon" href="favicon.ico" />
+<title>Bruno Pasqualotto Cavalar</title>
+<script data-goatcounter="https://brunopc.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<!-- end_html_info -->
+<body class="readerPage">
+<script>
+// Apply the saved reading settings before the page is drawn.
+(function () {
+    var root = document.documentElement;
+    var bg = null, size = null;
+    try {
+        bg = localStorage.getItem("readerBackground");
+        size = parseInt(localStorage.getItem("readerFontSize"), 10);
+    } catch (e) {}
+    if (bg != "gray" && bg != "white") bg = "sepia";
+    if (!(size >= 15 && size <= 31)) size = 19;
+    root.setAttribute("data-reader-bg", bg);
+    root.style.setProperty("--reader-size", size + "px");
+})();
+</script>
+<div id="container">
+<div id="header">
+<!-- <a href="index.html"> -->
+<h1>
+Bruno Pasqualotto Cavalar
+</h1>
+<!-- </a> -->
+</div>
+<div id="menu">
+<ul class="menu">
+<li><a href="index.html">home</a></li>
+<li><a href="publications.html">publications &amp; notes</a></li>
+<li><a href="teaching.html">teaching</a></li>
+<li><a href="fellowship.html">project</a></li>
+<li><a href="essays.html" class="current">essays</a></li>
+</ul>
+</div>
+
+<div id="Column">
+<div class="readerControls" role="group" aria-label="Reading settings">
+<button type="button" class="readerBg readerBg-gray" data-bg="gray" title="Gray background" aria-label="Gray background"></button>
+<button type="button" class="readerBg readerBg-sepia" data-bg="sepia" title="Sepia background" aria-label="Sepia background"></button>
+<button type="button" class="readerBg readerBg-white" data-bg="white" title="White background" aria-label="White background"></button>
+<button type="button" class="readerFont readerFont-smaller" data-step="-2" title="Decrease font size" aria-label="Aa: decrease font size">Aa</button>
+<button type="button" class="readerFont readerFont-larger" data-step="2" title="Increase font size" aria-label="Aa: increase font size">Aa</button>
+</div>
+<script>
+(function () {
+    var root = document.documentElement, min = 15, max = 31;
+    var bgs = document.querySelectorAll(".readerBg");
+    var fonts = document.querySelectorAll(".readerFont");
+
+    function save(key, value) {
+        try { localStorage.setItem(key, value); } catch (e) {}
+    }
+    function fontSize() {
+        return parseInt(root.style.getPropertyValue("--reader-size"), 10);
+    }
+    function refresh() {
+        bgs.forEach(function (b) {
+            b.setAttribute("aria-pressed", b.dataset.bg == root.getAttribute("data-reader-bg"));
+        });
+        fonts.forEach(function (b) {
+            var next = fontSize() + Number(b.dataset.step);
+            b.disabled = next < min || next > max;
+        });
+    }
+    bgs.forEach(function (b) {
+        b.addEventListener("click", function () {
+            root.setAttribute("data-reader-bg", b.dataset.bg);
+            save("readerBackground", b.dataset.bg);
+            refresh();
+        });
+    });
+    fonts.forEach(function (b) {
+        b.addEventListener("click", function () {
+            var size = fontSize() + Number(b.dataset.step);
+            root.style.setProperty("--reader-size", size + "px");
+            save("readerFontSize", size);
+            refresh();
+        });
+    });
+    refresh();
+})();
+</script>
+
+<article class="reader" lang="en-GB">
+<!-- Generated from 2026/2610-math-ai/tex/261012-1548-a-christian-view-on-ai-and-mathematics.tex -->
+<h1 class="readerLongTitle">Christian Humanism and Mathematics in the Age of AI</h1>
+<p class="readerAuthor">Bruno Cavalar</p>
+<p class="readerDate">December 2026</p>
+
+<div class="readerAbstract">
+<p><b>Abstract.</b> The advent of machines capable of solving longstanding mathematical problems is disrupting the mathematical community. From a Christian perspective, we argue that there are abiding norms for mathematical research that can, and must be, preserved. Reshaping of certain aspects of mathematical culture may be necessary.</p>
+</div>
+
+<nav class="readerContents" aria-label="Contents">
+<h2>Contents</h2>
+<ul>
+<li><a href="#introduction">Introduction</a></li>
+<li><a href="#what-changed">Changes in context and experience</a></li>
+<li><a href="#the-goals-and-values-of-mathematics">Permanent mathematical values</a></li>
+<li><a href="#love-the-supreme-value">Love: the supreme value</a></li>
+<li><a href="#we-have-fallen-short-of-our-values">We have fallen short of our values</a></li>
+<li><a href="#conclusion">Conclusion</a></li>
+<li><a href="#acknowledgements">Acknowledgements</a></li>
+<li><a href="#references">References</a></li>
+</ul>
+</nav>
+
+<h2 id="introduction">Introduction</h2>
+<p>The practice of mathematics as we know it has been changed forever. Barring some catastrophe (perhaps of economic, energetic or military nature) that wipes out LLMs from the planet, it’s reasonable to expect that this technology will not go away, regardless of who will be the future “provider”. This brings several significant practical questions about mathematics as a career that need to be addressed urgently.</p>
+<p>It is nonetheless quite hard to make decisions of such importance if we do not know what we are trying to achieve with mathematics, and why that is a valuable thing to do. Our inability to agree on those things is perhaps a great source of the present confusion.</p>
+<p>My purpose in this essay is to provide, from a Christian perspective, a vision of what we have been trying to do all along, and of what is worth preserving for the future of mathematics.</p>
+<h3 id="why-a-christian-view">Why a Christian view?</h3>
+<p>Of course, Christians are only a minority of the mathematical community, so the relevance of a Christian perspective may be questioned. There are, however, several historical examples of Christian ideas helping form a <em>consensus</em> appealing beyond the walls of the church. A prominent example is the <em>Universal Declaration of Human Rights of 1948</em>, whose Christian sources have long been recognised [<a href="#ref-14">14</a>] – though there, are of course, many other streams. My hope is that this essay can contribute a fresh perspective about what a flourishing mathematical future <em>for all</em> looks like.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<h3 id="a-recap-of-a-christian-defence-of-theoretical-research">A recap of <em>A Christian Defence of Theoretical Research</em></h3>
+<p>This essay builds on my previous essay, written in 2022, about the importance of theoretical research [<a href="#ref-3">3</a>]. There, I began with Josef Pieper’s observations about the loss of academic freedom resulting from the conquest of intellectual life by the realm of “total work” [<a href="#ref-10">10</a>]. This has led theoreticians to embrace a bargain, in which we are allowed to pursue our not-immediately-useful projects, with the promise that our ideas will, one day, lead to useful applications.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<p>Without questioning the fruitfulness of the bargain – indeed, several of the recent technological wonders were first considered in this kind of environment –, I pointed out that, in reality, theoretical research is often guided by a different type of question. Beauty, truth and playfulness are the main “intellectual qualities” of a worthwhile research question. This could perhaps be phrased as a “misalignment” between our “inward” and “outward” patterns of communication.</p>
+<p>The remainder of the essay proposed a Christian justification for theoretical research which attemps to affirm and explain our intuitions about what constitutes worthwhile research. First, theoretical research is grounded in the vocation humanity receives from God to understand the world and make it more beautiful (Gn 1:26–28; 2:19–20; 1 Kgs 4:32–33). To pursue it is a duty given to humanity. Second, the world is itself “theoretical” – created by God to be received as a gift (Ps 19:1; Acts 17:24–26). As Pieper argues [<a href="#ref-10">10</a>], attention to “the real” (an act of <em>contemplation</em>) is a necessary human response of love – ultimately an encounter with God’s self-gift. This culminates in acts of celebration and festivity, such as communicating discoveries in a conference; for the Christian, it ultimately results in the worship of God (Gn 2:2–3) [<a href="#ref-8">8</a>]. In summary, we are called to <em>understand, contemplate</em> and <em>celebrate</em>.</p>
+<h2 id="what-changed">Changes in context and experience</h2>
+<p>An application of the <em>triperspectival</em> framework of the Reformed theologian John Frame [<a href="#ref-5">5</a>] can be quite helpful in distinguishing between different aspects of the present crisis:</p>
+<ol>
+<li><p>The <em>normative</em> perspective: the goals, aspirations and values of mathematics;</p></li>
+<li><p>The <em>situational</em> perspective: the material reality where mathematics happens (such as the tools we have at our disposal, the phenomenona we observe, mathematical problems that have been posed, the job market, the publication economy, etc.);</p></li>
+<li><p>The <em>existential</em> perspective: the personal experience of individual mathematicians (involving aspects such as pleasure, excitement, fears, motivations, etc.).</p></li>
+</ol>
+<p>Using this terminology, we can easily identify several changes from a <em>situational</em> perspective. Certain proofs have become much easier to find. This affects how we evaluate the merit of papers and individual mathematicians. It also affects the public perception of mathematics, and thus also the way we explain the importance of mathematical practice. From the <em>existential</em> perspective, this change in the long established way of doing things can create uncertainty and fear. Most significantly, AI can, at least sometimes, diminish the pleasure of thinking about mathematics, by removing the romance of “grappling in the dark” until something new is discovered.</p>
+<h3 id="the-stability-and-humanism-of-mathematical-norms">The stability and humanism of mathematical norms</h3>
+<p>However, though these <em>situational</em> changes are indeed significant, I would advance that not much has changed from a <em>normative</em> perspective. Mathematics values correctness, rigour, beauty, usefulness, curiosity, understanding, creativity, pleasure, enjoyment, community, playfulness, etc.. Moreover, as argued in the above essay, from a Christian perspective, these goals are not simply arbitrary human inventions, but are rooted in the divine call <em>to humanity</em> to understand, admire and celebrate.</p>
+<p>That these tasks are given by God <em>to humans</em> is worth highlighting. Mathematics is pursued <em>by</em> humans <em>for</em> humans. Mathematics only advances in so far as <em>humans</em> acquire understanding, discover truth, experience beauty, and create mathematics for new applications. AI systems may be employed to assist us, but the vocation remains ours. Therefore, our goals and values remain the same – or at least ought to.</p>
+<p>In particular, the proposal that machines will one day overtake us so as to have the prerogative to <em>decide</em> what we should think about is repugnant and unnatural. This is not a technological inevitability, but a <em>human</em> choice that can and must be avoided. <em>“The heavens are the LORD’s heavens, but the earth he has given to the children of man.” (Psalm 115:15)</em></p>
+<p>Even from a <em>situational</em> perspective some things have not, and cannot change. It continues to be the case that mathematics is fascinating, intriguing and beautiful. It continues to be the case that there is quite <em>a lot</em> that we don’t know. The possibilities of mathematics are endless, not only in the existing fields of mathematics, but also in the countless others objects we have not yet discovered and defined.</p>
+<h3 id="the-opportunity-and-duty-to-remember-our-vocation">The opportunity and duty to remember our vocation</h3>
+<p>From an <em>existential</em> perspective, then, far from discouraging us, the present situation can give us an opportunity to reaffirm the noblest goals of our discipline, and work to reshape our practices and culture, so that these goals continue to be pursued in the new situation these machines have unleashed. Whatever practical choices are made by our communities in the following months, I strongly propose that their rationale must be to <em>preserve</em> and <em>reinterpret</em> the normative values of mathematics in a new world of “proof abundance”, as Tao has called it.</p>
+<h2 id="the-goals-and-values-of-mathematics">Permanent mathematical values</h2>
+<p>But what are these goals and values? Below is an attempt at summarising them, highlighting the extent to which they are <em>human-centred</em> and irreplaceable by machines. A more thorough exploration is beautifully given in Francis Su’s book <em>Mathematics for Human Flourishing</em> [<a href="#ref-11">11</a>].</p>
+<ol>
+<li><p><em>Correctness, rigour and truth</em>. Mathematics is unique as a discipline in possessing a set of practices that serve to establish a strong consensus about the correctness of a result [<a href="#ref-12">12</a>]. It is <em>our</em> duty to make sure that proofs have the sufficient level of rigour so that trust in mathematics is not lost. AI can help and even improve human judgment, but it cannot replace it.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p></li>
+<li><p><em>Understanding</em>. A related virtue is that of <em>understanding</em>. It is not enough for a proof to “compile” – we are only satisfied when the proof “makes sense” to us in a very personal level. When it “clicks” in this way, it opens up new ways of thinking, and it <em>feels</em> satisfying and rewarding. With this new understanding, we find new questions to ask, new things to explore and new ways to look at old things. This <em>entirely human</em> experience is exactly what we aim to cultivate.</p></li>
+<li><p><em>Beauty and pleasure</em>. Understanding directly feeds into the experience of aesthetic pleasure which makes mathematics so fun and fascinating. We cannot say to <em>know</em> the beauty of the Alps until we have seen them with our own eyes. Similarly, only when <em>we</em> understand a proof can we discern the elegance of the argument, the ideas it brings together, as well as its “ugly” aspects that beg for a new proof. Mathematics is about the human experience of wonder.</p></li>
+<li><p><em>Curiosity, creativity, playfulness</em>. Mathematics is <em>fun</em>. We delight in playing with ideas, questions and tools in order to satisfy our curiosity. This creative exploration sometimes creates new “games” (i.e., research programmes) that fascinate generations. With new toys at the playground, the game may feel a bit different, but attention to what feels interesting <em>to us</em> must remain at the forefront.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p></li>
+<li><p><em>Community, formation and openness</em>. Playing alone is not as fun as playing with others. Our mathematical communities are built out of a common love for the things that fascinate us. We inflame our love by sharing progress and ideas and persuading each other of our favourite questions. We also care about passing forward that love to a new generation. Moreover, by requiring nothing other than pencil, paper and an inquisitive mind, mathematics has been a relatively open community compared to those that require more resources.</p></li>
+<li><p><em>Communication</em>. Human communities are established by conversation. In mathematics, there are several forms of communication (lectures, talks, papers, blackboard chats, etc.) that serve to establish checkpoints in our collective understanding, stimulate collaboration and captivate new researchers. We also value (though not as much as we should) <em>external</em> communication, whereby the wonders of mathematics are made known to the wider population. To fully replace those by machine-generated communication is, by definition, <em>dehumanising.</em></p></li>
+<li><p><em>Meaning</em> and <em>usefulness</em>. From a strictly logical perspective, mathematics is just a sequence of logical deductions. Thus, <em>we</em> are the ones who find meaning in theorem statements, proofs and techniques. This work of <em>interpretation</em> cannot be delegated; mathematics risks becoming meaningless otherwise.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> It is also our responsibility to choose which questions/objects are worth our time (and tokens). Meaning can also come from <em>utility</em>, and humans are in charge of deciding which applications of mathematics are worth pursuing.</p></li>
+</ol>
+<h4 id="the-example-of-turing-machines">The example of Turing machines</h4>
+<p>The last point highlights at least one aspect of mathematical practice where machines are <em>unable</em> to simulate human thinking. Hilbert’s <em>Entscheidungsproblem</em> is deemed “solved” by Alan Turing only because we accept the Church-Turing thesis, according to which Turing machines do indeed capture the informal notion of “process” or “algorithm”. How do we know that algorithms are Turing machines? This cannot be proved mathematically. We know it because we know it. It is therefore an intricably human task to contribute to mathematical discourse that corresponds to our perception of reality.</p>
+<h2 id="love-the-supreme-value">Love: the supreme value</h2>
+<p>A Christian account of values would be incomplete without love.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> When asked which was the greatest commandment of the Torah, Jesus said:</p>
+<blockquote>
+<p>“You shall love the Lord your God with all your heart and with all your soul and with all your mind. This is the great and first commandment. And a second is like it: You shall love your neighbour as yourself. On these two commandments depend all the Law and the Prophets.” (Matthew 22:37–40)</p>
+</blockquote>
+<p>Love has thus been the overarching principle of Christian ethics from the very beginning.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a> But what is love? Oliver O’Donovan explains that love is an <em>‘affective and directive attention to the good of persons: God as divine person, the neighbour as “like ourselves” ’</em> [<a href="#ref-9">9</a>]. We can thus define the goal of mathematics as <em>to direct our attention and affections, with and through mathematics, to the good of persons (God and neighbour).</em></p>
+<p>It may feel strange to think of mathematics (an “impersonal” topic) as aiming at the good of persons. For the Christian, the order and intelligibility of mathematics is a gift of God, and thus the love of mathematics carries with it an implicit <em>gratitude</em> to the Giver. Because mathematics is always interesting (and, again, AI doesn’t change that) we will always have reasons to be grateful. And gratitude leads to <em>humility</em>: a recognition that we have done nothing to deserve the gift, and indeed the gift could not have been given in the first place.</p>
+<h3 id="love-as-a-guiding-and-harmonising-ethical-principle">Love as a guiding and harmonising ethical principle</h3>
+<p>The supremacy of love and its direction to the good of persons then gives us an ethical criteria by which to guide our decisions for the future of mathematics. <em>Who</em> are we/am I loving? <em>Whose</em> good are we/am I pursuing? As a unifying ethical principle, love can harmonise different values, which can sometimes be at conflict.</p>
+<p>Indeed, the discussion of values above implicitly shows the need for harmonisation. For instance, we may be eager to point our new tools to certain questions, even if we know they are currently being used as a training ground for students; this puts the goals of “community” and “curiosity” in conflict. The speed at which we can discover truth can also come at the expense of understanding and meaning. Truth and playfulness can also be at odds sometimes – truth is not always immediately pleasant! Love for God and neighbour, however, shows that <em>my</em> own pleasure and curiosity come second to telling the truth and caring for the weak.</p>
+<h3 id="the-virtue-of-slowness-and-the-love-of-neighbour">The virtue of slowness and the love of neighbour</h3>
+<p>O’Donovan formulation of love as a form of attention expresses that love is slow and patient, because attention takes time. Though an AI can accelerate the process of “discovery”, it cannot accelerate our participation in the above goals beyond human capacity. Without slowing down, we cannot think, understand, appreciate and play. Worst of all, we would talk past each other, and mathematics as a community would disintegrate.<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a> Love call us to that slow presence whereby the <em>leisurely</em><a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a> goals of mathematics can be pursued together.</p>
+<p>Love guides us to pursue not only our own enjoyment of mathematics, but also our neighbours’ mathematical good. For instance, continuing to communicate well (and humanly) one’s own understanding of new mathematics is a service we make to the community at large. Above all, special attention must given to the more vulnerable members of the community (such as students and postdocs), whose well-being is more often at risk. If we are too happy to “move fast and break people” along the way, we show ourselves to be guided more by the <em>libido dominandi</em> that Augustine warned us about [<a href="#ref-1">1</a>] than the love of the city of God.</p>
+<h3 id="mathematical-formation">Mathematical formation</h3>
+<p>Love of neighbour forefronts the formative purposes of mathematics. Though the virtues derived from a mathematical formation are one the main reasons for the popularity of the discipline with employers, that has never been our primary goal. We are interested in forming humans who can have fun with mathematics and bring that joy to others. In other words, mathematics is also about forming the character needed for a life of mathematical enjoyment. It inculcates a particular way of seeing. This way of life is only passed from humans to humans.</p>
+<p>This is intricably connected to research. Research is an exercise of mathematical seeing at the frontier of <em>human</em> knowledge. It keeps alive that experience of wonder with the mathematical unknown, not only for ourselves, but also for the sake the entire human community. Those who are keeping the flame alive are most suited to passing on the traditions of mathematical seeing.<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a> For all the amazing discoveries machines can make, they will never be <em>humans who can love God, mathematics and other humans</em>. This is also why we cannot delegate outreach to machines. Love of neighbour demands us to share our treasures with those beyond our community, and they will certainly prefer to meet a human emissary.</p>
+<h2 id="we-have-fallen-short-of-our-values">We have fallen short of our values</h2>
+<p>So far, <em>sin</em> has been conspicuously absent from our discussion – perhaps surprisingly for a Christian reflection. I have offered an overall affirming and positive evaluation of mathematical culture. Sin was also absent from my previous essay, as I my intention was to explain how humanity’s contemplative and scientific vocations are derived from the order of creation. Sin does not change that, but it distorts the way we go about it.</p>
+<p>Chesterton once joked that original sin is “the only part of Christian theology which can really be proved”. We are having a good taste of that in our times, as I alluded in passing above when discussing our failure to slow down and pay attention. If it wasn’t before, it’s now clear that we have not always been motivated solely by beauty and understanding. The desire to “make a name for ourselves” is as old as civilisation (Gn 11:4). In the present situation, our ambitious self may feel either extremely disheartened (because now it’s difficult to stand out), or quite encouraged (because now there are <em>new</em> ways of doing so).</p>
+<p>There are many other ways in which our communities have not been the best they could be. Horror stories in mathematical formation abound. There are not a few who thought of themselves as too important to even meet regularly with their own PhD students. Our publication standards have also sometimes failed to reward simplicity and meaning, in what Goldreich has called “weight-lifting contests”. Though our discipline is relatively more collaborative, this is not always the case; competition, jealousy and envy negatively colour many of our interactions.</p>
+<p>In summary, we have failed to love: either we have failed to seek the good of others in our love of mathematics, or we have even failed to love mathematics itself. All the while, we had just been loving ourselves.</p>
+<p>The advent of AI exarcebates and exposes those self-destructive dynamics. But, in doing so, we also have an opportunity to repent and self-correct. Though the times are uncertain, and there are many risks to the future of mathematics, times of change can bring hope that “the things that cannot be shaken may remain” (Heb 12:27).</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>There are a lot of practical and political questions that this essay does not address. For instance: what should PhD students focus on? How will they be trained? What is the reason for funding mathematics today? How should we relate to the AI companies? Are they infringing on our values? How do we conduct hiring, doctoral vivas, etc.? Instead of answering these questions head-on, I hope the essay provides a principled framework for thinking through them.</p>
+<p>Let me finish with a quote from Jane Austen’s <em>Pride and Prejudice</em>:</p>
+<blockquote>
+<p>“I should like balls infinitely better,” she [Caroline Bingley] replied, “if they were carried on in a different manner; but there is something insufferably tedious in the usual process of such a meeting. It would surely be much more rational if conversation instead of dancing were made the order of the day.”</p>
+<p>“Much more rational, my dear Caroline, I dare say, but it would not be near so much like a ball.” [Charles Bingley]</p>
+</blockquote>
+<p>It may seem more rational to rid mathematics of human understanding, contemplation and festivity, for something else altogether more “efficient” and “productive”. Much more rational, I dare say, but not near so much like human mathematics.</p>
+<h2 class="unnumbered" id="acknowledgements">Acknowledgements</h2>
+<p>I thank Marco Carmosino for a very helpful discussion about the values of mathematics, and Ruan Bessa for insightful conversations on harmonising a multiplicity of values.</p>
+
+<h2 id="references">References</h2>
+<ol class="readerRefs">
+<li id="ref-1">Augustine of Hippo. <em>The City of God</em>. T. &amp; T. Clark, Edinburgh, 1871. Translated by Marcus Dods.</li>
+<li id="ref-2">Bruno P. Cavalar. The supremacy of love in Christian scholarship: A view from theoretical computer science. Disciplinary Brief, Global Faculty Initiative. <a href="https://facultyinitiative.net/article/the-supremacy-of-love-in-christian-scholarship" class="uri">https://facultyinitiative.net/article/the-supremacy-of-love-in-christian-scholarship</a>.</li>
+<li id="ref-3">Bruno P. Cavalar. A Christian defence of theoretical research, 2022.</li>
+<li id="ref-4">Roy A Clouser. <em>The Myth of Religious Neutrality, Revised Edition: An Essay on the Hidden Role of Religious Belief in Theories</em>. University of Notre Dame Pess, 2005.</li>
+<li id="ref-5">John M. Frame. <em>Systematic Theology: An Introduction to Christian Belief</em>. P&amp;R Publishing, Phillipsburg, NJ, 2013.</li>
+<li id="ref-6">Oded Goldreich and Avi Wigderson. Theory of Computing: A Scientific Perspective. <em>ACM Comput. Surv.</em>, 28(4es):218, 1996.</li>
+<li id="ref-7">Michael Harris. Mathematics without apologies. Princeton University Press, 2017.</li>
+<li id="ref-8">Peter J. Leithart. Called to Eucharist. <em>First Things</em>, 2018. https://www.firstthings.com/web-exclusives/2018/02/called-to-eucharist.</li>
+<li id="ref-9">Oliver O’Donovan. The sovereignty of love. Theology Brief, Global Faculty Initiative. <a href="https://facultyinitiative.net/content_item/1607" class="uri">https://facultyinitiative.net/content_item/1607</a>.</li>
+<li id="ref-10">Josef Pieper. <em>Leisure, the basis of culture</em>. St. Augustine’s Press, South Bend, Indiana, 1998.</li>
+<li id="ref-11">Francis Su. <em>Mathematics for Human Flourishing</em>. Yale University Press, New Haven, 2020. With reflections by Christopher Jackson.</li>
+<li id="ref-12">Roi Wagner. <em>Making and Breaking Mathematical Sense: Histories and Philosophies of Mathematical Practice</em>. Princeton University Press, Princeton, NJ, 2017.</li>
+<li id="ref-13">Avi Wigderson. Mathematics and computation. Princeton University Press, 2019.</li>
+<li id="ref-14">John Witte, Jr. and Frank S. Alexander, editors. <em>Christianity and Human Rights: An Introduction</em>. Cambridge University Press, Cambridge, 2010.</li>
+</ol>
+
+<div class="readerNotes">
+<p>The views expressed here do not necessarily reflect the opinions of the University of Oxford or any of my past and future employers.</p>
+<aside id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<ol>
+<li id="fn1"><p>I also believe that, by bringing my religious perspectives to the fore, I’m helping to unmask a reality that is often present without our realisation. Religious assumptions about “ultimate reality” permeate much of our discourse, as argued by the Christian philosopher Roy Clouser [<a href="#ref-4">4</a>]. I expect that, by taking the first step of making my ultimate assumptions explicit, I will help others evaluate with clarity and honesty their own motivations.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>In my essay, I give examples of the bargain from the book <em>Mathematics without Apologies</em> by Michael Harris [<a href="#ref-7">7</a>], who calls it the “Golden Goose argument”. I also give examples in theoretical computer science from the writings of Wigderson and Goldreich [<a href="#ref-6">6</a>, <a href="#ref-13">13</a>].<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>For instance, proofs formalised in Lean can have the appearance of greater trustworthiness, but only if they are accompanied by a <em>human</em> verification that the libraries are all correct, besides a human verification that the natural language translation into Lean was made correctly. There is no escape from human judgement. No one would trust a cancer diagnosis without a medical specialist underwriting it, even if an AI helped the doctor to put the pieces together; the same is true for mathematics.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>There is no shame in employing childish metaphors. Jesus said: <em>“Truly I tell you, unless you change and become like little children, you will never enter the kingdom of heaven.”</em> (Matthew 18:3).<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>Intepretations can be, and often are, debated. Humans must engage with each other in debating and refining interpretations, for the sake of finding and making meaning in mathematics. Even if AI becomes really good at achieving explanations that are conceptually rich, it will remain our task to debate the extent to which they truly capture what feels meaningful to us.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>The reflections below build on my previous reflections [<a href="#ref-2">2</a>] about love and theoretical computer science, which are a response to Oliver O’Donovan’s essay [<a href="#ref-9">9</a>].<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>Love is also the theme of some of the most stirring Pauline passages, such as 1 Corinthians 13 and Galatians 2:20.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p>As an example, papers sloppily written in a rush – perhaps for the sake of claiming credit before other prompters – betray a lack of love, both for mathematics itself, as well as for our readers. This is a problem that predates LLMs. Some of us (myself included) have been guilty of, pressured by a conference deadline, trying to write a “satisfactory” manuscript as fast as possible (perhaps with the hope of preparing a polished “full version” later). Avoiding this temptation becomes now even more imperative with the ease of generating proofs.<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p>This innocent-looking word carries a lot of meaning. Leisurely means contemplative, not concerned with ends beyond the practice itself. For more, please check Josef Pieper’s <em>Leisure: the Basis of Culture</em> [<a href="#ref-10">10</a>].<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn10"><p>Implicit in this is a “Golden-goose” type of argument which I expect will continue being true and useful. We need mathematically formed humans to be able to make “mathematical decisions” in industry and business. This mathematical formation is best obtained by learning from those who dedicate their lives to thinking mathematically. Moreover, by generating new mathematical understanding, mathematicians keep alive the conditions and culture of thought that make <em>human</em> innovation possible. A similar point was made by Goldreich and Wigderson 30 years ago [<a href="#ref-6">6</a>].<a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</aside>
+</div>
+</article>
+
+</div>
+
+<div id="footer">
+<!-- <h1>Bruno Pasqualotto Cavalar - 2012-2014</h1> -->
+</div>
+
+</div>
+</body>
+</html>

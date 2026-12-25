@@ -1,0 +1,302 @@
+<!-- begin_html_info -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="styles/reset.css" />
+<link rel="stylesheet" type="text/css" href="styles/style.css" />
+<link rel="shortcut icon" type="image/x-icon" href="favicon.ico" />
+<title>Bruno Pasqualotto Cavalar</title>
+<script data-goatcounter="https://brunopc.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<!-- end_html_info -->
+<body class="readerPage">
+<script>
+// Apply the saved reading settings before the page is drawn.
+(function () {
+    var root = document.documentElement;
+    var bg = null, size = null;
+    try {
+        bg = localStorage.getItem("readerBackground");
+        size = parseInt(localStorage.getItem("readerFontSize"), 10);
+    } catch (e) {}
+    if (bg != "gray" && bg != "white") bg = "sepia";
+    if (!(size >= 15 && size <= 31)) size = 19;
+    root.setAttribute("data-reader-bg", bg);
+    root.style.setProperty("--reader-size", size + "px");
+})();
+</script>
+<div id="container">
+<div id="header">
+<!-- <a href="index.html"> -->
+<h1>
+Bruno Pasqualotto Cavalar
+</h1>
+<!-- </a> -->
+</div>
+<div id="menu">
+<ul class="menu">
+<li><a href="index.html">home</a></li>
+<li><a href="publications.html">publications &amp; notes</a></li>
+<li><a href="teaching.html">teaching</a></li>
+<li><a href="fellowship.html">project</a></li>
+<li><a href="essays.html" class="current">essays</a></li>
+</ul>
+</div>
+
+<div id="Column">
+<div class="readerControls" role="group" aria-label="Reading settings">
+<button type="button" class="readerBg readerBg-gray" data-bg="gray" title="Gray background" aria-label="Gray background"></button>
+<button type="button" class="readerBg readerBg-sepia" data-bg="sepia" title="Sepia background" aria-label="Sepia background"></button>
+<button type="button" class="readerBg readerBg-white" data-bg="white" title="White background" aria-label="White background"></button>
+<button type="button" class="readerFont readerFont-smaller" data-step="-2" title="Decrease font size" aria-label="Aa: decrease font size">Aa</button>
+<button type="button" class="readerFont readerFont-larger" data-step="2" title="Increase font size" aria-label="Aa: increase font size">Aa</button>
+</div>
+<script>
+(function () {
+    var root = document.documentElement, min = 15, max = 31;
+    var bgs = document.querySelectorAll(".readerBg");
+    var fonts = document.querySelectorAll(".readerFont");
+
+    function save(key, value) {
+        try { localStorage.setItem(key, value); } catch (e) {}
+    }
+    function fontSize() {
+        return parseInt(root.style.getPropertyValue("--reader-size"), 10);
+    }
+    function refresh() {
+        bgs.forEach(function (b) {
+            b.setAttribute("aria-pressed", b.dataset.bg == root.getAttribute("data-reader-bg"));
+        });
+        fonts.forEach(function (b) {
+            var next = fontSize() + Number(b.dataset.step);
+            b.disabled = next < min || next > max;
+        });
+    }
+    bgs.forEach(function (b) {
+        b.addEventListener("click", function () {
+            root.setAttribute("data-reader-bg", b.dataset.bg);
+            save("readerBackground", b.dataset.bg);
+            refresh();
+        });
+    });
+    fonts.forEach(function (b) {
+        b.addEventListener("click", function () {
+            var size = fontSize() + Number(b.dataset.step);
+            root.style.setProperty("--reader-size", size + "px");
+            save("readerFontSize", size);
+            refresh();
+        });
+    });
+    refresh();
+})();
+</script>
+
+<article class="reader" lang="en-GB">
+<!-- Generated from papers/facm-essay/2026-online/essay.tex -->
+<h1>A Christian Defence of Theoretical Research</h1>
+<p class="readerAuthor">Bruno Cavalar</p>
+<p class="readerDate">May 2022</p>
+
+<div class="readerAbstract">
+<p><b>Abstract.</b> To be asked in a talk “What are the applications of this?” is a common experience of every theorist. The assumption in many people’s minds is that practical applications such as engineering, medicine and business, are the only justifiable rationale for research funding. This is acutely felt in Computer Science, where the pressure to work with more well-funded topics (e.g., machine learning) is high, and theoretical research can be viewed by some as an obsessive distraction. At bottom are implicit assumptions about what the university exists for, what is the purpose of humanity, and what really counts as “progress”.</p>
+<p>In this article, we will argue for the importance of theoretical research, and theoretical computer science in particular, from a Christian perspective. We will show that a Christian understanding of the vocation of mankind puts <em>understanding the world</em> as one of our chief goals, alongside art, poetry and music.</p>
+</div>
+
+<nav class="readerContents" aria-label="Contents">
+<h2>Contents</h2>
+<ul>
+<li><a href="#a-crisis-in-academia">A crisis in academia</a></li>
+<li><a href="#a-defence-from-the-kingly-vocation-of-mankind">A defence from the kingly vocation of mankind</a></li>
+<li><a href="#a-defence-from-creation-as-a-free-gift">A defence from creation as a free gift</a></li>
+<li><a href="#a-defence-from-the-sabbath-and-the-eucharist">A defence from the Sabbath and the Eucharist</a></li>
+<li><a href="#some-objections">Some objections</a></li>
+<li><a href="#acknowledgements">Acknowledgements</a></li>
+<li><a href="#references">References</a></li>
+</ul>
+</nav>
+
+<h2 id="a-crisis-in-academia">A crisis in academia</h2>
+<p>It is a fair guess to say that every mathematician or theoretical computer scientist has at least once in their lifetime been asked what is the application of their research. Often this question is asked in goodwill, but not rarely it is asked out of a sense of perplexity about why someone would dedicate their time and effort to study something so abstract, so seemingly remote from common life, which for this reason some could only call <em>useless</em>.</p>
+<p>This goes beyond conversations with colleagues and family. Researchers often have to apply for grants to fund their research, an important part of which is a <em>grant proposal</em> which motivates and justifies their work. And when this happens, we may be confronted with a discrepancy between the actual goals and values of theoretical research and that of society at large, including funding agencies.</p>
+<h3 id="a-discrepancy-of-values">A discrepancy of values</h3>
+<p>In <em>Mathematics Without Apologies</em> [<a href="#ref-4">4</a>], mathematician Michael Harris quotes a former Minister of Science and Technology of Canada as saying</p>
+<blockquote>
+<p>We have to move forward on applied science, the commercialization end […] we are the first to say that there is far too much knowledge left in the laboratory, and <em>knowledge that is not taken off the shelf and put into our factories is actually of no value</em> [<a href="#ref-4">4</a>, p. 51].</p>
+</blockquote>
+<p>This is not an isolated statement, as Michael Harris amply demonstrates with quotations and references. It is well-recognised that universities have been suffering an increasing pressure to subject scientific research to commercial and technological applications. “Knowledge transfer” is the word of the day.</p>
+<p>As the Roman Catholic philosopher Josef Pieper argued in <em>Leisure: The Basis of Culture</em> [<a href="#ref-10">10</a>], this is a consequence of a larger shift in the societal values of the West that has been developing for quite some time. In his own words,</p>
+<blockquote>
+<p>The takeover of this region of intellectual action (including the province of philosophical culture) and its exclusive possession by the realm of ”total work,” forms only the most recent phase of a whole series of conquests made by the ”imperial figure” of the ”Worker” [<a href="#ref-10">10</a>, p. 29].</p>
+</blockquote>
+<p>Here Pieper uses the word “work” in the narrower sense of “contribution to the common <em>utility</em>”. The word <em>utility</em> here is important; it’s not the common <em>good</em> which is in view, but only that which serves a <em>useful</em> function in society, particularly in the sphere of commerce and production. Pieper’s argument is that, increasingly, the world of “common utility” has come to define all of human existence. More and more, common utility is not merely a part of common good, but its totality. Unsurprisingly, in such a world, Pieper argues that the intellectual activity cannot be “free”, in the sense of not being bound to the duty of fulfilling a social function. The consequences for academic freedom are not pleasant:</p>
+<blockquote>
+<p>Academic freedom has been lost, exactly to the extent that the philosophic character of academic study has been lost, or, to put it another way, to the extent that the totalitarian demands of the working world have conquered the realm of the university [<a href="#ref-10">10</a>, p. 93].</p>
+</blockquote>
+<p>As one would expect, this reality also affects the way mathematicians talk about their own work. Michael Harris notes that, when justifying their own research, mathematicians usually fall into what he calls the <em>Golden Goose</em> argument, which consists in defending that, <em>because</em> the potential benefits of scientific research are so often unpredictable, <em>therefore</em>, research motivated solely by curiosity must be funded. This is usually accompanied by a reference to previous cases in which even some of the most theoretical investigations turned into practical applications after some time. The abundance of such examples lends great credibility to the claim.</p>
+<p>However, this is a far cry from what truly motivates most mathematicians. Once again, Harris puts it well:</p>
+<blockquote>
+<p>It is not only dishonest but also self-defeating to pretend that research in pure mathematics is motivated by potential applications [<a href="#ref-4">4</a>, p. 56].</p>
+</blockquote>
+<p>Citing a study of Zarca [<a href="#ref-12">12</a>], which questioned mathematicians about what truly motivates their work, Harris concludes:</p>
+<blockquote>
+<p>For pure mathematicians, beauty comes first, followed closely by “artisanal pleasure,” then “understanding of the world,” with “utility” dead last [<a href="#ref-4">4</a>, p. 69].</p>
+</blockquote>
+<p>In other words, mathematicians do mathematics because of the good (practical utility), the true (understanding the world), the beautiful and the pleasant – though not in that order.</p>
+<h3 id="theoretical-computer-science">Theoretical computer science</h3>
+<p>The situation is not very different in theoretical computer science. In <em>The Theory of Computing: A Scientific Perspective</em> [<a href="#ref-3">3</a>], Oded Goldreich and Avi Wigderson define the Theory of Computation (ToC)<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> as the mathematical study of computation:</p>
+<blockquote>
+<p>Theory of Computing is the science of computation. It seeks to understand computational phenomena, be it natural, man-made or imaginative [<a href="#ref-3">3</a>].</p>
+</blockquote>
+<p>Note that the theory of computing does not limit itself to existing or practically feasible computational devices. Its topic of study is <em>computation</em>, wherever it appears.</p>
+<p>In <em>Mathematics and Computation</em> [<a href="#ref-11">11</a>], Wigderson explains how the culture of ToC follows the patterns of mathematical research (emphasis mine):</p>
+<blockquote>
+<p>In pursuing the abstract study of computation, ToC progresses like any other mathematical field. Its researchers prove theorems and follow mathematical culture to generalize, simplify, and create variations, <em>following their instincts based on esthetics and beauty</em> [<a href="#ref-11">11</a>, p. 2].</p>
+</blockquote>
+<p>In his book, Wigderson makes a case for ToC based on its intrinsic intellectual interest, commenting on the plethora of deep conceptual questions that guide the field, and which have interacted positively with philosophy and mathematics and contributed to other scientific fields. Yet, the Golden Goose argument is also part of his case. Wigderson writes:</p>
+<blockquote>
+<p>The interaction between theory and practice never stops. The evolving world of computer science and industry continuously creates new types and properties of computation, which need theoretical modeling and understanding, and directly impacts the mathematical evolution of ToC. Conversely, the ideas, models, and techniques generated there feed back into the practical world [<a href="#ref-11">11</a>, p. 2].</p>
+</blockquote>
+<h3 id="conclusion">Conclusion</h3>
+<p>We have seen that a pressure exists in modern universities to make research practical. Pieper shows us that is the result of a long process, according to which the realm of production and usefulness dominates human existence. We also saw that, because of this, researchers in mathematics and theoretical computer science often justify their work in terms of the “Golden Goose” argument, making reference to possible technological applications in a far future. Finally, we observed that this argumentation is contrary to the way researchers see their own discipline, and motivate their work for themselves.</p>
+<p>Can theoretical research be justified without recourse to practical ends? We hope to answer <em>Yes</em>. We will show that, from a Christian perspective, theoretical research is not only valuable, but a <em>necessary</em> goal for the flourishing of mankind and the fulfillment of its mission.</p>
+<h2 id="a-defence-from-the-kingly-vocation-of-mankind">A defence from the kingly vocation of mankind</h2>
+<p>That the universe is created is not the most surprising thing the Bible says about the world – that much had been universally acknowledged by most religions and philosophers until a few hundred years ago. What is perhaps most surprising is what the Bible as a whole tells us about what the world that God created <em>is</em>, <em>how</em> He created, and about the place of <em>humanity</em> in that world.</p>
+<h3 id="the-world-exists-for-gods-pleasure">The world exists for God’s pleasure</h3>
+<p>What is the world? The Scriptures say that the world is God’s handiwork, a beautiful work of art. It’s the expression of His glory.</p>
+<blockquote>
+<p>The heavens declare the glory of God, and the sky above proclaims his handiwork. (Psalm 19:1)<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+</blockquote>
+<p>Crucially, this means that God does not <em>need</em> the world. He doesn’t need it to be alive, or to satisfy any of His desires. God has always existed, and is fully satisfied within Himself. Indeed, debating with the philsophers of Athens, the apostle Paul says that God does not need anything, “since he himself gives to all mankind life and breath and everything” (Acts 17:24-26).</p>
+<blockquote>
+<p>The God who made the world and everything in it, being Lord of heaven and earth, does not live in temples made by man, nor is he served by human hands, as though he needed anything, since he himself gives to all mankind life and breath and everything. (Acts 17:24-26)</p>
+</blockquote>
+<p>From the Biblical perspective, then, the world is <em>useless</em> from the start. It does not exist to satisfy any of God’s needs, for He does not have any. It exists solely for His pleasure and delight and the display of His glory.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+<p>Though that latter statement can probably be affirmed by Jews and Christians alike, Christian teaching brings it into fuller focus by emphasising that God is a Trinity. From eternity, God is a communion of love between Father, Son and Holy Spirit. He does not need the world <em>even</em> for the sake of experiencing interpersonal love, for He is Love in Himself.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
+<h3 id="god-creates-by-word">God creates by Word</h3>
+<p>Going back to Genesis, the claim that creation is God’s artwork coheres well with the <em>way</em> He creates.</p>
+<blockquote>
+<p>And God said, “Let there be light,” and there was light. (Genesis 1:3)</p>
+</blockquote>
+<p>God creates by <em>speaking</em>. The whole chapter continues in this manner, with the entire world coming into being by the power of the Word that God speaks. It is well-known among students of the Bible that this “speech” of God is not arbitrary or random, rather it follows a well-laid out poetic structure known as “panel parallelism”. We can then say that not only is creation the work of God’s “hands”, but it is also His “poetry”. He spoke a beautiful poem into existence.</p>
+<h3 id="agents-of-transformation">Agents of transformation</h3>
+<p>Finally, we come to the creation of mankind, the final work of God in the creation account of Genesis. Two things are very significant in the creation of man and woman. First is the claim that man and woman are made in the <em>image of God</em>. Second is the charge that God gives man – that man and woman should <em>subdue</em> the earth and have dominion over it. This is sometimes called the <em>kingly vocation</em>. What do these two things mean?</p>
+<h4 id="image-of-god">Image of God</h4>
+<p>The phrase <em>image of God</em> is highly significant, and it is beyond the scope of our discussion to determine all the range of meanings this expression has in the Bible. Yet, we can say with certainty that <em>at least</em> it means that humanity is to work in creation like God did. The task of humanity is to imitate God in the transformation of the world. Of course, humans cannot create <em>ex nihilo</em> as God did, yet they can use the power of making and small-scale creation that God gave them, and imitate Him as they work.</p>
+<h4 id="kingly-vocation">Kingly vocation</h4>
+<p>The way mankind will <em>image</em> God in the world is by <em>subduing</em> it<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a>. The idea is that the world, though created good, is not yet <em>perfect</em>. A garden is planted on a mountain, yet the rest of the earth is <em>uncultivated</em> territory. As the image of God, humanity must bring the pattern of the garden to the rest of the earth, turning it into an even more beautiful place, and transform even the garden into a glorious city.</p>
+<h3 id="adam-and-solomon">Adam and Solomon</h3>
+<p>As the first <em>king</em> and <em>image of God</em>, the first task Adam receives from God is to name the animals. Interestingly, this is a <em>scientific</em> task. Adam had to understand something about each of the animals in order to choose names that were proper. James Jordan explains:</p>
+<blockquote>
+<p>Acquiring knowledge and wisdom is the first part of man’s kingly function [<a href="#ref-5">5</a>, p. 134].</p>
+</blockquote>
+<p>At the apex of Israel’s kingdom, we get an even more detailed picture of the kingly vocation of humanity. Solomon is crowned king, and becomes the wisest king of the earth, ushering a time of prosperity for his people. Yet the way his wisdom is described is by the excellence he achieves in literature, music and scientific investigations:</p>
+<blockquote>
+<p>He also spoke 3,000 proverbs, and his songs were 1,005. He spoke of trees, from the cedar that is in Lebanon to the hyssop that grows out of the wall. He spoke also of beasts, and of birds, and of reptiles, and of fish. (1 Kings 4:32-33)</p>
+</blockquote>
+<p>Commenting on this passage, Peter Leithart writes:</p>
+<blockquote>
+<p>In speech and creative poiesis, human beings image the eternally creative God who is Word. Solomon is image of the creator God in his rule over Israel, his wise proverbial speech, his scientific study of animals, and the creative impulse of his poetry and songs. [<a href="#ref-7">7</a>, p. 50]</p>
+</blockquote>
+<p>As images of God and kings of the world, to beautify the world with our art and to understand it with our science is one of our chief tasks.</p>
+<h3 id="theoretical-scientists-called-by-god">Theoretical scientists called by God</h3>
+<p>We argued that the vocation of humanity with respect to creation is to transform it from glory to glory. The world must become a progressively more beautiful place, as humans work in imitation of God’s work of creation.</p>
+<p>We have seen that an essential component of creation is its uselessness. God need not create, and yet He did it for His pleasure. This means that a great deal of the work that will beautify this earth will have an useless component. It will be a sheer exercise of creativity, with the simple purpose of elliciting pleasure in God’s creation, or increasing our understanding of the world He has made.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> Peter Leithart comments</p>
+<blockquote>
+<p>We should not be ashamed of the uselessness of the liberal arts, for making what we do not need, and doing what we have no ordinary use for, is part of the glory of being made in the image of the infinitely creative God [<a href="#ref-6">6</a>].</p>
+</blockquote>
+<p>The same can be said of pure mathematics or theoretical computer science. We don’t know if any of our findings will ever be made useful, yet if they are truly beautiful, if they increase our understanding of the world, they are not only worthwhile, but mandatory.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a></p>
+<h2 id="a-defence-from-creation-as-a-free-gift">A defence from creation as a free gift</h2>
+<p>We saw in the previous section that, from the Christian perspective, the world is a creation, given <em>freely</em> by God to His creatures, without aiming at any gain. We will argue that this implies that a <em>theoretical</em> approach to the world is not only possible, but in some measure essential to human life.</p>
+<p>The word <em>theory</em> comes from the Greek word <em>theorein</em>, which means to “look at” or “contemplate”. It’s where the word <em>theatre</em> comes from. In Latin, the word becomes <em>speculari</em>, from where we get both <em>speculation</em> and <em>spectacles</em>. From this etymological perspective, we understand that the essential aspect of a theoretical engagement with the world is a receptive gazing of reality – a look at the world which accepts it as the gift that it is, without any desire of changing it. Pieper explains it well:</p>
+<blockquote>
+<p>The vision of man will only be “theoretical” in this undiluted sense, when being, the world, is something other than him and is more than the mere field, the mere raw material, of human activity [<a href="#ref-10">10</a>, p. 96].</p>
+</blockquote>
+<p>If creation is a gift, isn’t that the first posture we <em>all</em> ought to have towards it? Irrespective of their level of education, each person can look at the world with wonder, and feel joy and pleasure as they marvel at the gift we all have received.<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a></p>
+<p>And perhaps it’s here that the role of the theoretical intellectual appears most prominently. As medieval Christian philosopher Thomas Aquinas said,</p>
+<blockquote>
+<p>The reason why the philosopher can be compared to the poet is that both are concerned with wonder [<a href="#ref-10">10</a>, p. 81].</p>
+</blockquote>
+<p>The same is true for any discipline which is pursued philosophically – i.e., when the questions of that disciplined are pursued for their own sake, when research is ordered towards knowledge, and not towards usefulness. As theorists, we are called to be “ministers of wonder”. We must remind people of the <em>wonder</em>ful world they live in, by pointing out to them the amazing and exciting things our research community has discovered. We must continue to find new causes for wonder, and communicate our body of <em>wonder</em>ful knowledge to a new generation of students and researchers.</p>
+<p>If this world is truly a gift of God, if it must truly be received in contemplation and wonder<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a>, then our task is a seriously important task – even when done in a joyful and playful manner (as it should).</p>
+<h2 id="a-defence-from-the-sabbath-and-the-eucharist">A defence from the Sabbath and the Eucharist</h2>
+<p>After finishing His work of creation, God rests on seventh-day, and separates it as a day of rest. This day of Sabbath is the most emblematic example of uselessness in creation. One day a week, God invites mankind to stop their useful pursuits, and rest from the works of their hands.</p>
+<p>In the Christian worship, the Sabbath is filled with the festivity of the Lord’s table. At the day of rest, there is a festival of bread and wine where the church eats with God, and enjoys His welcoming presence. Crucially, both bread and wine are not created things – they are products of culture, chosen by Jesus Christ as means of communion with Him and with each other.</p>
+<p>This highlights three things about the meaning of work<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a>:</p>
+<ul>
+<li><p><em>Work aims at shared festivity</em>. The Eucharist shows that our works aims at shared festivity. At the end of the week and the beginning of a new one, we bring the fruits of our work into festivity, and we share it with each other. This means that the purpose of our work is to be shared, not merely enjoyed alone.</p></li>
+<li><p><em>Work is not always utilitarian</em>. Work does not aim merely at sustaining our economical needs. We bring our work to a feast, and we want it to be beautiful and joyful.</p></li>
+<li><p><em>Work has a transcedental purpose</em>. The purpose of our work is to bring something into God’s presence, in worship. We work so that we don’t come empty-handed into God’s presence.</p></li>
+</ul>
+<p>These three observations validate the understanding that work is not necessarily utilitarian – and that their proper goal is to allow us to bring glory to God in some way. If the sort of work we are doing can be brought into the shared festivity of the church, and if it can be transformed into something that gives glory to God, it is worthy of honour in society as any other.</p>
+<h2 id="some-objections">Some objections</h2>
+<p>I hope to briefly answer to some objections that the previous discussion may have caused.</p>
+<h3 id="arent-there-more-urgent-matters">Aren’t there more urgent matters?</h3>
+<p>Someone may grant that theoretical research has some value in the grand scheme of things, but they may ask if it is wise to fund useless pursuits in a time of a global pandemic, now magnified by a new war in Europe.</p>
+<p>C. S. Lewis answered that objection long ago [<a href="#ref-9">9</a>]. Defending the life of learning in World War II, he argues that, for the Christian, neither war or pandemic change what is the most urgent matter of all: that at every second, every individual is advancing towards either heaven or hell. Paradoxically, by accepting that human life is <em>always</em>, as Lewis puts it, lived on the edge of a precipice, and that human culture has only a secondary importance, the Christian faith provides an argument for <em>continuing</em> the life of learning, even in times of crisis. Lewis argues that, since humans are <em>never</em> in a favorable condition to begin any cultural pursuit, it makes sense to start now. Lewis concludes</p>
+<blockquote>
+<p>An appetite for these things exists in the human mind, and God makes no appetite in vain. We can therefore pursue knowledge as such, and beauty, as such, in the sure confidence that by so doing we are either advancing to the vision of God ourselves or indirectly helping others to do so [<a href="#ref-9">9</a>].</p>
+</blockquote>
+<h3 id="how-to-honour-academics">How to honour academics?</h3>
+<p>One may still agree that theoretical research has fundamental importance, and yet question how can such a work be valued in the marketplace. How can a purely academic, properly useless, research be evaluated economically?</p>
+<p>Here it might be useful to bring the distinction between honorarium and wage that Pieper makes in his book. I quote him at length:</p>
+<blockquote>
+<p>The concept of the honorarium implies a certain lack of equivalence between achievement and reward, that the service itself ”really” cannot be rewarded. Wages, on the other hand […], mean payment for work as an article or commodity: the service can be ”compensated” through the wage, there is a certain ”equivalency” [<a href="#ref-10">10</a>, p. 64].</p>
+</blockquote>
+<p>The idea here is that some works indeed cannot be rewarded – there is no equivalency between their work and financial compensation. Yet, it is possible to <em>honour</em> them with enough money so that they can be supported and continue to labor in research without fearing for their lives.</p>
+<p>If a society agrees that the lives of intellectuals truly contribute to the <em>common good</em>, even if not the <em>common utility</em> (to use a distinction from Pieper again), then that society will be interested in supporting a class of intellectuals, for the sake of all. Indeed, as Aquinas said:</p>
+<blockquote>
+<p>It is necessary for the perfection of the human community that there be persons who devote themselves to the [useless] life of contemplation [<a href="#ref-10">10</a>, p. 45].</p>
+</blockquote>
+<p>Looking back to our discussions about the vocation of mankind, we can say that a world without theoretical pursuits is a poorer world, a world that has refused to achieve its potentiality in the glorification of creation and in the pursuit of beauty and knowledge. Such a world falls short of the purposes God has for His creation, and reduces men to a mere machine of consumption. I conclude with the words of Pieper:</p>
+<blockquote>
+<p>It should go without saying that not everything that cannot exactly be categorized as ”useful” is useless. And thus it is not at all without significance for a people and the realization of a nation’s common good that room be allowed, and respect be granted, for what is not ”useful work” in the sense of immediate application [<a href="#ref-10">10</a>, p. 44].</p>
+</blockquote>
+<h2 class="unnumbered" id="acknowledgements">Acknowledgements</h2>
+<p>I thank the organisers of the Forming a Christian Mind Fellows Programme (Anja Lijcklama à Nijeholt and Tim Laurence) for providing an environment where the ideas of this essay could be discussed and significantly improved. I also thank my fellow FACM fellows and Martin Herdegen for feedback. Any remaining mistakes are my own.</p>
+
+<h2 id="references">References</h2>
+<ol class="readerRefs">
+<li id="ref-1">Crossway Bibles. <em>The Holy Bible: English Standard Version, Containing the Old and New Testaments</em>. Crossway Bibles, 2007.</li>
+<li id="ref-2">Jonathan Edwards. <em>The Works of Jonathan Edwards Online</em>. Yale University. Jonathan Edwards Center, 2018. <a href="http://edwards.yale.edu/archive/" class="uri">http://edwards.yale.edu/archive/</a>.</li>
+<li id="ref-3">Oded Goldreich and Avi Wigderson. Theory of Computing: A Scientific Perspective. <em>ACM Comput. Surv.</em>, 28(4es):218, 1996.</li>
+<li id="ref-4">Michael Harris. Mathematics without apologies. Princeton University Press, 2017.</li>
+<li id="ref-5">James B Jordan. <em>Through New Eyes: Developing a Biblical View of the World</em>. Wipf and Stock Publishers, 1999.</li>
+<li id="ref-6">Peter J. Leithart. For Useless Learning. <em>First Things: A Monthly Journal of Religion and Public Life</em>, pages 11–11, 2000. Publisher: Institute on Religion and Public Life.</li>
+<li id="ref-7">Peter J. Leithart. <em>1 &amp; 2 Kings</em>. Brazos Press, 2006.</li>
+<li id="ref-8">Peter J. Leithart. Called to Eucharist. <em>First Things</em>, 2018. https://www.firstthings.com/web-exclusives/2018/02/called-to-eucharist.</li>
+<li id="ref-9">Clive Staples Lewis. Learning in War-time. <em>The Weight of Glory and Other Addresses</em>, pages 47–63, 1939.</li>
+<li id="ref-10">Josef Pieper. <em>Leisure, the basis of culture</em>. St. Augustine’s Press, South Bend, Indiana, 1998.</li>
+<li id="ref-11">Avi Wigderson. Mathematics and computation. Princeton University Press, 2019.</li>
+<li id="ref-12">Bernard Zarca. L’univers des mathématiciens: L’ethos professionnel des plus rigoureux des scientifiques. <em>Presses Universitaires de Rennes</em>, 2012.</li>
+</ol>
+
+<div class="readerNotes">
+<p>The views expressed here do not necessarily reflect the opinions of the University of Warwick or any of my past and future employers.</p>
+<aside id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<ol>
+<li id="fn1"><p>In this article, for the sake of brevity, I’m conflating <em>theoretical computer science</em> and <em>theory of computing</em>.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>From now on, every quotation from the Bible will be from the ESV translation [<a href="#ref-1">1</a>].<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>The word <em>useless</em> here needs an important qualification. It does not mean that the world is meaningless, purposeless or futile. As I have just said, the world exists <em>for</em> something: the pleasure and delight of God and the display of His glory. It has a purpose and a goal in God and for God. Yet, its purpose is not an <em>utilitarian</em> one, in the sense of serving a practical or functional <em>necessity</em>. It is “useless” in the sense of not being used for the realisation of any such necessity. A synonym for this sense of the word “useless” would be <em>non-utilitarian</em>.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>The Trinity can also illuminate the meaning of the “useless” (non-utilitarian) character of creation. Why did God create the world? As Jonathan Edwards answers [<a href="#ref-2">2</a>, WJE 13:271], the Father created the world that he might prepare a bride for His Son, on which He can bestow His <em>free</em> love upon – and that love is the Spirit. In that sense, one of the chief ways God displays His glory in creation is through the Father’s ordaining, the Son’s obtaining and the Spirit’s applying the salvation of sinners.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>This <em>subduing</em> must not be confused with a destructive domination. Rather, as lords over creation, under the Great Lord, they must work the earth, bringing it to its full potential. If they destroy it, they will fail to fulfill the task, and will have to give an account to their Creator. Isn’t that what we all have done?<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>That’s true even of things done for commercial ends. A baker doesn’t need to make his bread beautiful, but he may do it for the sake of delighting in his craft, and glorifying God with the beauty of his handiwork.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>Crucially, this means that, as we increase in our understanding of the world and appreciation of its beauties, we may very well be progressing in our “transformation” of the world, even if that does not result in any material change in the world.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p>At the same time, if creation <em>is not</em> a gift, what is left for the world to be besides the “raw material of human activity”? If the world is a machine, and so are we, why would we relate to the world in any way that is not utilitarian?<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p>This need not contradict our calling as “agents of transformation”, since, as argued above, this <em>theoretical gazing</em> is part and parcel of the task of increasing our understanding of the world. This task would be nearly impossible had not God made it enjoyable.<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn10"><p>The insights bellow closely follow an essay of Leithart [<a href="#ref-8">8</a>].<a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</aside>
+</div>
+</article>
+
+</div>
+
+<div id="footer">
+<!-- <h1>Bruno Pasqualotto Cavalar - 2012-2014</h1> -->
+</div>
+
+</div>
+</body>
+</html>
